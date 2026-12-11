@@ -8,9 +8,9 @@ On GitHub: **New repository** → name it `PawPilot` → do **not** initialize w
 
 ## 2. Push this folder
 
-```powershell
-cd github/PawPilot
+From the repository root (the folder containing `README.md`):
 
+```powershell
 git remote add origin https://github.com/<YOUR_GITHUB_USERNAME>/PawPilot.git
 git push -u origin main
 ```

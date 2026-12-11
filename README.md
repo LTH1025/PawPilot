@@ -68,6 +68,8 @@ Or use the build script, which creates both release builds under `artifacts/`:
 pwsh ./scripts/build.ps1
 ```
 
+Release upload steps (tag, assets, checksums) are in [docs/PUBLISHING.md](docs/PUBLISHING.md).
+
 Manual publish commands:
 
 ```powershell
