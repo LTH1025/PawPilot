@@ -1,4 +1,4 @@
-# 汪控 PawPilot
+﻿# 汪控 PawPilot
 
 <img src="docs/icon.png" width="96" align="right" alt="PawPilot icon" />
 
@@ -27,7 +27,7 @@
 
 ## Download
 
-Use the **[Releases](https://github.com/<YOUR_GITHUB_USERNAME>/PawPilot/releases)** page (recommended). Each release provides:
+Use the **[Releases](https://github.com/YOUR_GITHUB_USERNAME/PawPilot/releases)** page (recommended). Each release provides:
 
 | File | Description |
 | --- | --- |
@@ -55,7 +55,7 @@ If Steam Input / DS4Windows is configured to emulate keyboard keys, those emulat
 Requirements: **.NET 8 SDK**, Windows 10/11 x64.
 
 ```powershell
-git clone https://github.com/<YOUR_GITHUB_USERNAME>/PawPilot.git
+git clone https://github.com/YOUR_GITHUB_USERNAME/PawPilot.git
 cd PawPilot
 
 dotnet build src/PawPilot/PawPilot.csproj -c Release
