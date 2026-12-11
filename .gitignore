@@ -1,0 +1,41 @@
+# Build output
+bin/
+obj/
+artifacts/
+publish/
+release/
+
+# Visual Studio / Rider
+.vs/
+.idea/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Runtime data
+settings/
+.bundle/
+*.log
+error.log
+
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Test output
+TestResults/
+*.trx
+*.coverage
+
+# Local packages / caches
+packages/
+.nuget/
+
+# Packaged binaries (use GitHub Releases instead)
+dist/
+*.zip
+*.exe
+*.dll
+*.pdb

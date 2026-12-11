@@ -1,0 +1,76 @@
+<Window x:Class="PawPilot.UI.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ui="clr-namespace:PawPilot.UI"
+        Title="汪控 PawPilot"
+        Width="440" Height="234"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False"
+        ShowActivated="False"
+        Topmost="True"
+        UseLayoutRounding="True"
+        SnapsToDevicePixels="True">
+
+  <Window.ContextMenu>
+    <ContextMenu FontFamily="{StaticResource UiFont}" FontSize="12">
+      <MenuItem Header="打开设置…" Click="SettingsMenu_Click" />
+      <MenuItem Header="切换键鼠 / 手柄" Click="SwitchMenu_Click" />
+      <Separator />
+      <MenuItem Header="隐藏到托盘" Click="HideMenu_Click" />
+      <MenuItem Header="退出汪控" Click="ExitMenu_Click" />
+    </ContextMenu>
+  </Window.ContextMenu>
+
+  <Viewbox Stretch="Uniform">
+    <Grid x:Name="SceneRoot" Width="440" Height="234" Background="{x:Null}"
+          MouseEnter="SceneRoot_MouseEnter"
+          MouseLeave="SceneRoot_MouseLeave"
+          MouseLeftButtonDown="Scene_MouseLeftButtonDown">
+
+      <ui:PetStage x:Name="Stage" />
+
+      <!-- A tiny translucent control capsule, only shown while the pointer is over the pet. -->
+      <Border x:Name="HoverControls"
+              HorizontalAlignment="Right" VerticalAlignment="Top"
+              Margin="0,8,8,0"
+              Padding="3,2"
+              CornerRadius="15"
+              Background="#DFFFFAF2"
+              BorderBrush="#80FFFFFF"
+              BorderThickness="1"
+              Opacity="0.18"
+              IsHitTestVisible="True">
+        <StackPanel Orientation="Horizontal">
+          <Button x:Name="ModePill" Style="{StaticResource PillButtonStyle}"
+                  Height="25" Padding="7,0" Background="Transparent"
+                  Click="ModePill_Click" VerticalAlignment="Center"
+                  ToolTip="点击手动切换键鼠 / 手柄">
+            <StackPanel Orientation="Horizontal">
+              <Ellipse x:Name="ModeDot" Width="6" Height="6" Fill="#E89155"
+                       VerticalAlignment="Center" Margin="0,0,4,0" />
+              <TextBlock x:Name="ModeText" Text="键鼠模式" FontSize="9.6" FontWeight="SemiBold"
+                         Foreground="#5A4A3D" />
+            </StackPanel>
+          </Button>
+
+          <Button x:Name="SettingsButton" Style="{StaticResource IconButtonStyle}"
+                  Width="25" Height="25" Click="SettingsButton_Click"
+                  VerticalAlignment="Center" ToolTip="设置">
+            <TextBlock Text="⚙" FontFamily="Segoe UI Symbol" FontSize="12.5"
+                       Foreground="#6F6155" Margin="0,0,0,1" />
+          </Button>
+
+          <Button x:Name="HideButton" Style="{StaticResource IconButtonStyle}"
+                  Width="25" Height="25" Click="HideButton_Click"
+                  VerticalAlignment="Center" ToolTip="收进托盘">
+            <Path Data="M 4,8.5 H 13" Stroke="#6F6155" StrokeThickness="1.5"
+                  StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+          </Button>
+        </StackPanel>
+      </Border>
+    </Grid>
+  </Viewbox>
+</Window>
