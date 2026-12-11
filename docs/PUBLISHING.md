@@ -11,7 +11,7 @@ On GitHub: **New repository** → name it `PawPilot` → do **not** initialize w
 From the repository root (the folder containing `README.md`):
 
 ```powershell
-git remote add origin https://github.com/YOUR_GITHUB_USERNAME/PawPilot.git
+git remote add origin https://github.com/LTH1025/PawPilot.git
 git push -u origin main
 ```
 
@@ -23,13 +23,13 @@ If you downloaded `PawPilot-GitHub-upload.zip` and extracted it, there is no `.g
 git init -b main
 git add .
 git commit -m "feat: PawPilot 1.4.0 desktop pet"
-git remote add origin https://github.com/YOUR_GITHUB_USERNAME/PawPilot.git
+git remote add origin https://github.com/LTH1025/PawPilot.git
 git push -u origin main
 ```
 
 ## 3. Replace the placeholder links
 
-In `README.md`, replace every `YOUR_GITHUB_USERNAME` with your GitHub username, then commit:
+In `README.md`, replace every `LTH1025` with your GitHub username, then commit:
 
 ```powershell
 git add README.md
