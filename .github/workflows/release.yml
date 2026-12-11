@@ -1,0 +1,87 @@
+name: release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Build and publish release
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Restore
+        run: dotnet restore src/PawPilot/PawPilot.csproj
+
+      - name: Build
+        run: dotnet build src/PawPilot/PawPilot.csproj -c Release --no-restore
+
+      - name: Publish lite
+        run: >
+          dotnet publish src/PawPilot/PawPilot.csproj -c Release -r win-x64
+          --self-contained false
+          -p:PublishSingleFile=true
+          -p:IncludeNativeLibrariesForSelfExtract=true
+          -p:DebugType=None
+          -p:DebugSymbols=false
+          -o artifacts/lite
+
+      - name: Publish portable
+        run: >
+          dotnet publish src/PawPilot/PawPilot.csproj -c Release -r win-x64
+          --self-contained true
+          -p:PublishSingleFile=true
+          -p:IncludeNativeLibrariesForSelfExtract=true
+          -p:EnableCompressionInSingleFile=true
+          -p:DebugType=None
+          -p:DebugSymbols=false
+          -p:PublishReadyToRun=false
+          -o artifacts/portable
+
+      - name: Assemble release package
+        shell: pwsh
+        run: |
+          $tag = $env:GITHUB_REF_NAME
+          $version = $tag.TrimStart('v')
+          $out = "release/PawPilot-$version"
+          New-Item -ItemType Directory -Force "$out/完整便携版" | Out-Null
+
+          Copy-Item "artifacts/lite/PawPilot.exe" "$out/PawPilot.exe"
+          Copy-Item "artifacts/portable/PawPilot.exe" "$out/完整便携版/PawPilot.exe"
+          Copy-Item "scripts/portable-launcher.cmd" "$out/完整便携版/启动完整版.cmd"
+          Copy-Item "README.md" "$out/README.md"
+          Copy-Item "RELEASE_NOTES.md" "$out/RELEASE_NOTES.md"
+          Copy-Item "docs" "$out/docs" -Recurse
+          Copy-Item "docs/使用说明.txt" "$out/使用说明.txt"
+          Copy-Item "artifacts/lite/PawPilot.exe" "release/PawPilot-$version-win-x64-lite.exe"
+          Copy-Item "artifacts/portable/PawPilot.exe" "release/PawPilot-$version-win-x64-portable.exe"
+          Compress-Archive -Path "$out/*" -DestinationPath "release/PawPilot-$version.zip" -CompressionLevel Optimal
+
+          "VERSION=$version" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+
+      - name: Create GitHub Release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $version = $env:VERSION
+          $tag = $env:GITHUB_REF_NAME
+          gh release create $tag `
+            "release/PawPilot-$version-win-x64-lite.exe" `
+            "release/PawPilot-$version-win-x64-portable.exe" `
+            "release/PawPilot-$version.zip" `
+            --title "PawPilot $version" `
+            --notes-file RELEASE_NOTES.md `
+            --verify-tag
